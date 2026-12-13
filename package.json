@@ -1,0 +1,9 @@
+{
+  "name": "nsnc-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Statyczny portal uczniowskiego projektu NS.NC",
+  "scripts": {
+    "test": "node --test"
+  }
+}

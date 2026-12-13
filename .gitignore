@@ -1,0 +1,16 @@
+# Dane firm, kontakty, eksporty i materiały z danymi osobowymi — nigdy nie commituj
+/dane/
+/contacts/
+/kontakty/
+/eksporty/
+*.csv
+*.vcf
+*.eml
+*.zip
+# lokalne konfiguracje i sekrety
+.env
+.env.*
+!.env.example
+firebase-adminsdk*.json
+service-account*.json
+.DS_Store

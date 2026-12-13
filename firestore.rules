@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTeam() {
+      return request.auth != null
+        && request.auth.token.email_verified == true
+        && request.auth.token.email in [
+          'zespol@example.pl'
+        ]; // Keep this list in sync with firebase-config.js; max 4 accounts.
+    }
+    function validToken(token) {
+      return token is string
+        && token.matches('^[a-f0-9]{32}$')
+        && exists(/databases/$(database)/documents/audits/$(token))
+        && get(/databases/$(database)/documents/audits/$(token)).data.editToken == token;
+    }
+    function validService(s) {
+      return s is map && s.keys().hasOnly(['name', 'price'])
+        && s.name is string && s.name.size() <= 120
+        && s.price is string && s.price.size() <= 60;
+    }
+    function validServices(services) {
+      return services is list && services.size() <= 20
+        && (services.size() <= 0 || validService(services[0]))
+        && (services.size() <= 1 || validService(services[1]))
+        && (services.size() <= 2 || validService(services[2]))
+        && (services.size() <= 3 || validService(services[3]))
+        && (services.size() <= 4 || validService(services[4]))
+        && (services.size() <= 5 || validService(services[5]))
+        && (services.size() <= 6 || validService(services[6]))
+        && (services.size() <= 7 || validService(services[7]))
+        && (services.size() <= 8 || validService(services[8]))
+        && (services.size() <= 9 || validService(services[9]))
+        && (services.size() <= 10 || validService(services[10]))
+        && (services.size() <= 11 || validService(services[11]))
+        && (services.size() <= 12 || validService(services[12]))
+        && (services.size() <= 13 || validService(services[13]))
+        && (services.size() <= 14 || validService(services[14]))
+        && (services.size() <= 15 || validService(services[15]))
+        && (services.size() <= 16 || validService(services[16]))
+        && (services.size() <= 17 || validService(services[17]))
+        && (services.size() <= 18 || validService(services[18]))
+        && (services.size() <= 19 || validService(services[19]));
+    }
+    function validCompany(d) {
+      return d.keys().hasOnly([
+          'name','city','street','services','hours','phone','email','www','facebook',
+          'instagram','mapsUrl','note','photos','publicationConsent','audit','auditRef','photosCount',
+          'photosReceived','photosVia','site','status','updatedAt','zrodlo','editToken','hp'
+        ])
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 120
+        && d.city is string && d.city.size() > 0 && d.city.size() <= 100
+        && d.street is string && d.street.size() <= 160
+        && validServices(d.services)
+        && d.hours is map && d.hours.keys().hasOnly(['weekday','saturday','sunday','byPhone'])
+        && d.hours.weekday is string && d.hours.weekday.size() <= 80
+        && d.hours.saturday is string && d.hours.saturday.size() <= 80
+        && d.hours.sunday is string && d.hours.sunday.size() <= 80
+        && d.hours.byPhone is bool
+        && d.phone is string && d.phone.size() <= 40
+        && d.email is string && d.email.size() <= 120
+        && d.www is string && d.www.size() <= 300
+        && d.facebook is string && d.facebook.size() <= 300
+        && d.instagram is string && d.instagram.size() <= 300
+        && d.mapsUrl is string && d.mapsUrl.size() <= 500
+        && d.note is string && d.note.size() <= 500
+        && d.photos is bool
+        && d.publicationConsent is bool && d.publicationConsent == true
+        && d.audit is map && d.audit.keys().hasOnly(['score','max'])
+        && d.audit.score is int && d.audit.score >= 0 && d.audit.score <= d.audit.max
+        && d.audit.max in [24, 33]
+        && d.photosCount is int && d.photosCount >= 0 && d.photosCount <= 7
+        && d.photosReceived is bool
+        && d.photosVia == 'email'
+        && d.site is map && d.site.keys().hasOnly(['published','url'])
+        && d.site.published is bool && d.site.url is string && d.site.url.size() <= 500
+        && d.status is string && d.status.size() <= 40
+        && d.updatedAt is int
+        && d.zrodlo is string && d.zrodlo.size() <= 80
+        && (!d.keys().hasAny(['editToken','auditRef','hp'])
+          || (d.editToken is string && d.auditRef is string && d.hp is string
+            && d.hp == '' && d.editToken == d.auditRef));
+    }
+    match /audits/{auditId} {
+      // Bearer token doubles as an unguessable document ID. Audit contents (including contact)
+      // are never readable by visitors; the rules can validate a company submission server-side.
+      allow create: if auditId.matches('^[a-f0-9]{32}$')
+        && request.resource.data.editToken == auditId
+        && request.resource.data.keys().hasOnly([
+          'firma','kontakt','score','max','checked','bloki','percent','at','mailTag','fala','zgoda','editToken','status'
+        ])
+        && request.resource.data.firma is string && request.resource.data.firma.size() <= 120
+        && request.resource.data.kontakt is string && request.resource.data.kontakt.size() >= 5 && request.resource.data.kontakt.size() <= 120
+        && request.resource.data.score is int && request.resource.data.score >= 0 && request.resource.data.score <= 33
+        && request.resource.data.max == 33
+        && request.resource.data.checked is list && request.resource.data.checked.size() <= 29
+        && request.resource.data.bloki is map
+        && request.resource.data.bloki.keys().hasOnly(['b1','b2','b3','b4','b5','b6','b7'])
+        && (!request.resource.data.bloki.keys().hasAny(['b1']) || request.resource.data.bloki.b1 in ['mapy','wzmianka','nic'])
+        && (!request.resource.data.bloki.keys().hasAny(['b2']) || request.resource.data.bloki.b2 in ['wlasna-domena','darmowy-kreator','tylko-facebook','nie-mam'])
+        && (!request.resource.data.bloki.keys().hasAny(['b3']) || request.resource.data.bloki.b3 in ['zadzwoni','napisze','przyjdzie','nie-wiem'])
+        && (!request.resource.data.bloki.keys().hasAny(['b4']) || request.resource.data.bloki.b4 in ['tak','troche','nie','nie-wiem'])
+        && (!request.resource.data.bloki.keys().hasAny(['b5']) || request.resource.data.bloki.b5 in ['tydzien','miesiace','rok','brak'])
+        && (!request.resource.data.bloki.keys().hasAny(['b6']) || request.resource.data.bloki.b6 in ['tak','nie','nie-wiem'])
+        && (!request.resource.data.bloki.keys().hasAny(['b7']) || request.resource.data.bloki.b7 in ['tak','czesciowo','nie','nie-wiem'])
+        && request.resource.data.percent is int && request.resource.data.percent >= 0 && request.resource.data.percent <= 100
+        && request.resource.data.at is string && request.resource.data.at.size() <= 40
+        && request.resource.data.mailTag is string && request.resource.data.mailTag.size() == 4
+        && request.resource.data.fala is string && request.resource.data.fala.size() <= 40
+        && request.resource.data.zgoda is bool
+        && request.resource.data.status == 'nowe';
+      allow get, list: if isTeam();
+      allow update: if isTeam()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status'])
+        && request.resource.data.status in ['nowe','wykaz-brakow','dane-kompletne','strona-wyslana','odmowili'];
+      allow delete: if false;
+    }
+    match /companies/{companyId} {
+      allow read: if isTeam() || (resource.data.status == 'opublikowana' && resource.data.site.published == true);
+      allow create: if validCompany(request.resource.data)
+        && companyId == request.resource.data.auditRef
+        && request.resource.data.status == 'do-potwierdzenia'
+        && request.resource.data.site.published == false
+        && request.resource.data.hp == ''
+        && validToken(request.resource.data.auditRef)
+        && request.resource.data.editToken == request.resource.data.auditRef;
+      // The bearer token is the document ID. It may edit only its own still-private submission.
+      // Once published, the team removes the token fields and only team accounts can change it.
+      allow update: if (isTeam() && validCompany(request.resource.data))
+        || (resource.data.status == 'do-potwierdzenia'
+          && resource.data.auditRef == companyId
+          && validToken(resource.data.auditRef)
+          && validCompany(request.resource.data)
+          && request.resource.data.auditRef == resource.data.auditRef
+          && request.resource.data.editToken == resource.data.editToken
+          && request.resource.data.status == 'do-potwierdzenia'
+          && request.resource.data.site.published == false);
+      allow delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
