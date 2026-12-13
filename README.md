@@ -9,7 +9,7 @@ npm test
 python3 -m http.server 8080 --bind 0.0.0.0
 ```
 
-Otwórz `http://localhost:8080`. Testy używają wyłącznie `node:test` i `node:assert` (40 testów). GitHub Actions uruchamia `npm test` na pushu i pull requeście.
+Otwórz `http://localhost:8080`. Testy używają wyłącznie `node:test` i `node:assert` (44 testy). GitHub Actions uruchamia `npm test` na pushu i pull requeście.
 
 > Tryb demonstracyjny nie wysyła żadnych danych do zespołu. Wyczyść dane demonstracyjne przez usunięcie kluczy `nsnc_*` z localStorage.
 
@@ -48,7 +48,7 @@ Formularz danych zapisuje roboczy szkic w localStorage przeglądarki (w tym kont
 
 ## Ograniczenia i kontrola przed startem
 
-- Portal nie dostarcza usług hostingowych ani domeny firmom. Generator pobiera jeden samodzielny `index.html`; opcjonalny canonical wymaga wpisania docelowego adresu przez zespół.
+- Portal nie dostarcza usług hostingowych ani domeny firmom. Generator pobiera ZIP z `index.html` oraz opcjonalnymi zdjęciami w osobnym folderze `images/`; bez zdjęć HTML ma limit 300 kB, cała zawartość strony 1,5 MB, ZIP 2 MB. GitHub Pages hostuje wyłącznie portal, nie podstrony firm. Opcjonalny canonical wymaga wpisania adresu docelowego przez zespół.
 - Obecny panel umożliwia wygenerowanie pliku i oznaczenie firmy jako opublikowanej po wpisaniu publicznego adresu. Zespół nadal musi ręcznie sprawdzić 16 punktów, przekazać plik i instrukcję; generator nie publikuje strony za firmę.
 - Statystyki audytów są prywatne. W trybie produkcyjnym widok publiczny nie pokazuje ich sum ani średniej, jeśli nie ma ich lokalnie — nie ujawniamy przez to kontaktów zgłaszających.
 - Hosting na GitHub Pages i dostępność Firebase/Cloudflare zależą od ich warunków, limitów i bieżącej konfiguracji. Darmowy plan/domena nie jest gwarancją niezmiennych limitów.
