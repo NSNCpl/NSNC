@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b5fff">
+  <meta name="description" content="Bezpłatny audyt widoczności w internecie i prosta strona www dla mikrofirm ze Szczytna i powiatu szczycieńskiego. Projekt uczniowski NS.NC.">
+  <meta property="og:title" content="NS.NC — Twoja firma widoczna w internecie">
+  <meta property="og:description" content="Bezpłatny audyt i strona internetowa dla mikrofirm z powiatu szczycieńskiego.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/og.png">
+  <title>NS.NC — bezpłatny audyt i strona dla lokalnej firmy</title>
+  <link rel="icon" href="logo-nsnc.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="audit.css">
+  <!-- Umami: wklej własny skrypt i website-id po skonfigurowaniu instancji w UE.
+  <script defer src="https://analytics.example/script.js" data-website-id="YOUR-WEBSITE-ID"></script>
+  -->
+  <script src="firebase-config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="NS.NC — strona główna"><span class="brand-mark">NS</span><span>NS.NC <small>lokalnie pomagamy firmom</small></span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">Menu</button>
+      <nav id="primary-nav" class="nav" aria-label="Główna nawigacja">
+        <a href="#/audyt">Bezpłatny audyt</a><a href="#/katalog">Katalog firm</a><a href="#/materialy">Poradniki</a><a href="#/kontakt">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="container page" tabindex="-1" aria-live="off"></main>
+  <footer class="site-footer"><div class="container footer-grid">
+    <div><a class="brand brand-footer" href="#/"><span class="brand-mark">NS</span><span>NS.NC</span></a><p>Uczniowski projekt społeczny dla mikrofirm ze Szczytna i powiatu szczycieńskiego. Bezpłatnie, bez zobowiązań.</p></div>
+    <div><strong>Informacje</strong><a href="#/kontakt">Kontakt i prywatność</a><a href="#/zaloguj">Panel zespołu</a><a href="llms.txt" download data-track-material="llms">Informacje dla asystentów AI</a><a href="robots.txt">robots.txt</a></div>
+    <div><strong>Skąd mamy dane?</strong><p>Dane firm przekazują przedsiębiorcy; informacje publiczne mogą pochodzić z CEIDG i Map Google. Publikujemy firmę w katalogu tylko po uzyskaniu zgody.</p><a href="#/kontakt#usuniecie">Poproś o usunięcie z katalogu</a></div>
+  </div><div class="container footer-bottom">© NS.NC · Strony przygotowuje zespół uczniowski. Dane osobowe wykorzystujemy wyłącznie do obsługi zgłoszenia i za zgodą.</div></footer>
+</body>
+</html>
